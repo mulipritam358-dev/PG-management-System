@@ -105,11 +105,11 @@ const roomSchema = new mongoose.Schema(
       required: true,
     }, // e.g., 1 for First Floor
 
-    roomType: {
-      type: String,
-      default: "1RK with Hall",
-    },
-
+    // roomType: {
+    //   type: String,
+    //   default: "1RK with Hall",
+    // },
+ 
     totalCapacity: {
       type: Number,
       default: 4,
@@ -118,6 +118,17 @@ const roomSchema = new mongoose.Schema(
 
     occupiedFor: {
       type: String,
+    },
+    sharingType: {
+      type: String,
+      enum: ["Single", "Double", "Triple"],
+      required: true,
+    },
+
+    rent: {
+      type: Number,
+      required: true,
+      min: 0,
     },
 
     beds: [bedSchema], // Array containing the 4 beds (2 Hall, 2 Bedroom)

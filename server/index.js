@@ -27,6 +27,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", userCreateRoute);
 app.use("/api/admin", bedRoutes);
+// app.use("/admin", bedRoutes)
 
 app.get("/", (req, res) => res.render("fileUpload"));
 

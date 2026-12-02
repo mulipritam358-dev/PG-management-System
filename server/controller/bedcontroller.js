@@ -56,8 +56,6 @@ const vacantBed = async (req, res) => {
         message: error.message,
       });
     }
-
-    console.error("Failed to make bed vacant:", error);
     return res.status(500).json({
       success: false,
       message: "Internal server error",
@@ -199,8 +197,6 @@ const updatedBedStatus = async (req, res) => {
         message: error.message,
       });
     }
-
-    console.error("Failed to update bed status:", error);
     return res.status(500).json({
       success: false,
       message: "Internal server error",
@@ -255,9 +251,30 @@ const getAllRooms = async (req, res) => {
 
     return res.status(500).json({
       success: false,
-      message: "Failed to fetch room availability",
+      message: "Failed to fetch room availability", 
     });
   }
 };
 
-module.exports = { updatedBedStatus, getAllRooms, vacantBed };
+const getFilterRooms = async (req, res) => {
+  try { 
+    const { sharingType, occupiedFor } = req.query;
+
+    let filters = {};
+
+    if (occupiedFor) {
+      filters = await Room.find({ occupiedFor: { $in: [occupiedFor, ""] } });
+      return res.status(200).send(filters);
+    } else if (sharingType) {
+      filters = await Room.find({ sharingType: sharingType });
+      return res.status(200).send(filters);
+    } else {
+      res.status(200).json({ message: "No rooms available" });
+    }
+
+    // const rooms = await Room.find();
+  } catch (error) {
+    res.status(500).json(error);
+  }
+};
+module.exports = { updatedBedStatus, getAllRooms, vacantBed, getFilterRooms };
