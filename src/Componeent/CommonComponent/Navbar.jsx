@@ -45,8 +45,8 @@ function Navbar() {
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#">
-                Features
+              <a className="nav-link" href="/explore-rooms">
+                Rooms
               </a>
             </li>
 

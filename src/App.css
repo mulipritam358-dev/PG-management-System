@@ -1,3 +1,10 @@
+:root {
+  --background-image-height: 300px;
+  --min-card-width: 150px;
+  --orange-background-color: #fc7a42;
+  --white-color: #ffffff
+}
+
 .signup-container {
   margin-top: 40px;
   margin-bottom: 40px;
@@ -161,7 +168,7 @@
 .room-search-card {
   border: 1px solid #e5e1dc;
   border-radius: 20px;
-  background-color: #ffffff;
+  background-color: var(--white-color);
   width: 100%;
 }
 
@@ -262,7 +269,7 @@ select.search-input {
   border: none;
   border-radius: 16px;
   background-color: #e65c43;
-  color: #ffffff;
+  color: var(--white-color);
   font-size: 18px;
   font-weight: 400;
   cursor: pointer;
@@ -342,7 +349,7 @@ select.search-input {
 }
 
 .footer-logo h3 {
-  color: #ffffff;
+  color: var(--white-color);
   font-size: 26px;
   font-weight: 700;
   margin: 0;
@@ -391,7 +398,7 @@ select.search-input {
 /* Section Headings */
 
 .footer-heading {
-  color: #ffffff;
+  color: var(--white-color);
   font-size: 22px;
   font-weight: 600;
   margin-bottom: 8px;
@@ -459,7 +466,7 @@ select.search-input {
   height: 42px;
   border: 1px solid #655044;
   border-radius: 50%;
-  color: #ffffff;
+  color: var(--white-color);
   font-size: 18px;
   text-decoration: none;
   transition: all 0.3s ease;
@@ -508,6 +515,115 @@ select.search-input {
 }
 
 /* Footer CSS Ends */
-.col-lg-6 {
-  /* border: 5px solid red; */
+
+/* Rooms CSS start */
+
+.rooms-banner {
+  min-width: 100%;
+  margin-top: 50px;
+  min-height: var(--background-image-height);
+  background-image: url("./Componeent/images/explore-banner.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.room-section-heading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--background-image-height);
+  margin-left: 70px;
+}
+
+.reset-btn {
+  background-color: #EB5918;
+  border-radius: 15px;
+}
+
+.room-card {
+  border-radius: 10px;
+  height: 100%;
+}
+
+/* Newly added class */
+.room-card-body {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* Newly added class for room image */
+.room-card-image {
+  width: 45%;
+  max-width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.room-number-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--white-color);
+  padding: 2px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.room-description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Newly added class for icon and text alignment */
+.room-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.5;
+}
+
+/* Newly added class for rent */
+.room-rent {
+  margin-top: 4px;
+}
+
+.icon-style {
+  color: var(--orange-background-color);
+}
+
+.room-info .icon-style {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.vacant-bed {
+  background-color: #E7F5D4;
+  color: #28611C;
+  padding: 6px;
+  font-weight: bold;
+  border-radius: 20px;
+}
+
+.select-bed-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+  border-radius: 20px;
+  color: var(--white-color);
+  background-color: var(--orange-background-color);
+}
+
+.select-bed-button svg {
+  font-size: 18px;
 }

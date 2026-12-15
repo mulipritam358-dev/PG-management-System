@@ -274,6 +274,7 @@ const getFilterRooms = async (req, res) => {
 
     // const rooms = await Room.find();
   } catch (error) {
+    console.log(error)
     res.status(500).json(error);
   }
 };

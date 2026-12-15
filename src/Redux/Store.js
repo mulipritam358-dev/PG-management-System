@@ -1,8 +1,8 @@
 import { configureStore } from "@reduxjs/toolkit";
-import CounterSlice from "./userSlice";
+import { roomsSlice } from "./userSlice";
 
 export const store = configureStore({
   reducer: {
-    Counter: CounterSlice,
+    yourRoom: roomsSlice,
   },
 });
