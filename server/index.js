@@ -8,6 +8,7 @@ const userCreateRoute = require("./Route/userCreateRoute");
 const bedRoutes = require("./Route/bedRoutes/bedRoutes");
 const seedRooms = require("./Route/seedRooms.js/seedRooms");
 const app = express();
+const dotenv = require("dotenv").config();
 
 app.use(
   cors({

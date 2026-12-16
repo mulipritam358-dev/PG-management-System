@@ -1,15 +1,21 @@
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
+  applicationId: {
+    type: String,
+    required: true,
+  },
+
   email: {
-    type: String,
-    required: true,
-    unique: true,
-  },
-  password: {
-    type: String,
-    required: true,
-  },
+    type: String, 
+    require: true
+  }, 
+
+  isActive: { 
+    type: Boolean, 
+    require: true
+  }, 
+
   role: {
     type: String,
     enum: ["admin", "owner", "tenant", "user"],
@@ -20,24 +26,7 @@ const userSchema = new mongoose.Schema({
     type: Number,
     required: true,
   },
-  profileImage: {
-    data: Buffer,
-    contentType: String,
-    filename: String,
-    path: String,
-    encryptedData: String,
-    iv: String,
-    lockedWith: String,
-  },
-  aadharCard: {
-    data: Buffer,
-    contentType: String,
-    filename: String,
-    path: String,
-    encryptedData: String,
-    iv: String,
-    lockedWith: String,
-  },
+ 
 });
 
 const User = mongoose.model("User", userSchema);

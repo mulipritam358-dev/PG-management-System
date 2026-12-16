@@ -13,10 +13,6 @@ router.get("/users", authenticateToken, requireRole("admin"), handleGetUsers);
 
 router.post(
   "/users",
-  // upload.fields([
-  //   { name: "profileImage", maxCount: 1 },
-  //   { name: "aadharCard", maxCount: 1 },
-  // ]),
   handleCreateUser
 );
 

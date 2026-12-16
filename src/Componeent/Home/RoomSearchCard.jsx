@@ -19,8 +19,6 @@ function RoomSearchCard() {
       roomType,
       moveInDate,
     };
-
-    console.log(searchData);
   };
 
   return (

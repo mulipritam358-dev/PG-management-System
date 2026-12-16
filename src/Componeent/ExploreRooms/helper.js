@@ -7,8 +7,6 @@ const fetchAllRooms = async (dispatch) => {
       withCredentials: true,
     });
 
-    console.log("responce", response)
-
     dispatch(rooms(response.data));
   } catch (error) {
     console.log("err", error);

@@ -13,7 +13,6 @@ function YourRooms() {
   const roomData = useSelector((state) => state.yourRoom?.rooms ?? []);
   const dispatch = useDispatch();
 
-  console.log("roomData in yourRooms", roomData)
   useEffect(() => {
     fetchAllRooms(dispatch);
   }, [dispatch]);

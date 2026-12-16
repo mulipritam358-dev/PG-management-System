@@ -6,7 +6,6 @@ function SelectRooms() {
 
   const roomData = useSelector((state) => state.yourRoom ?? []);
 
-  console.log("RoomsDate in selectRooms", roomData)
   const [roomsCred, setRoomsCred] = useState({
     availablefor: "",
     roomType: ""
@@ -15,7 +14,6 @@ function SelectRooms() {
   const onChange = (e) => {
     const { name, value } = e.target;
 
-    console.log(e.target.value, e.target.name)
     setRoomsCred((prev) => ({
       ...prev,
       [name]: value
