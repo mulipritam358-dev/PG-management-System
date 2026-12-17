@@ -6,14 +6,11 @@ const authClient = axios.create({
 });
 
 const signupUser = async (email, password) => {
-  const responce = await authClient.post(
-    "/api/auth-services/user",
-    {
-      applicationId: process.env.APPLICATION_ID,
-      email,
-      password,
-    },
-  );
+  const responce = await authClient.post("/api/auth-services/user", {
+    applicationId: process.env.APPLICATION_ID,
+    email,
+    password,
+  });
 
   return responce.data;
 };
@@ -31,4 +28,21 @@ const loginUser = async (email, password) => {
   return responce.data;
 };
 
-module.exports = { signupUser, loginUser };
+const forgotPassword = async (applicationId, password) => {
+  const responce = await axios.put(
+    "http://localhost:8080/api/auth-services/forgot-password",
+    {
+      applicationId, //:process.env.APPLICATION_ID,
+      password
+    },
+  );
+
+  const obj = {
+    status: responce.status, 
+    data: responce.data
+  }
+
+  return obj;
+};
+
+module.exports = { signupUser, loginUser, forgotPassword };

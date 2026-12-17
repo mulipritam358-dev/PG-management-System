@@ -5,6 +5,8 @@ import Navbar from "./Componeent/CommonComponent/Navbar";
 import Room from "./Componeent/ExploreRooms/Rooms";
 import Signup from "./Componeent/Authentication/Signup";
 import Login from "./Componeent/Authentication/Login";
+import VerifyEmail from "./Componeent/Authentication/VerifyEmail";
+import SetNewPassword from "./Componeent/Authentication/SetNewPassword"
 function App() {
   return (
     <Router>
@@ -15,6 +17,10 @@ function App() {
         <Route exact path="/signup" element={<Signup />} />
         <Route exact path="/login" element={<Login />} />
         <Route exact path="/explore-rooms" element={<Room />} />
+               <Route path="/forgot-password">
+          <Route index element={<VerifyEmail />} />
+          <Route path="reset-password" element={<SetNewPassword />} />
+        </Route>
       </Routes>
     </Router>
   );

@@ -23,7 +23,6 @@ const authenticateToken = async (req, res, next) => {
   }
 
   if (!JWT_SECRET) {
-    console.error("JWT_SECRET is not configured");
     return res.status(500).json({ error: "Authentication is not configured" });
   }
 
@@ -33,7 +32,9 @@ const authenticateToken = async (req, res, next) => {
       return res.status(401).json({ error: "Invalid authentication token" });
     }
 
-    const user = await User.findById(decoded.sub).select("_id email role mobileNumber");
+    const user = await User.findById(decoded.sub).select(
+      "_id email role mobileNumber",
+    );
     if (!user) {
       return res.status(401).json({ error: "Invalid authentication token" });
     }
@@ -46,19 +47,28 @@ const authenticateToken = async (req, res, next) => {
     };
     return next();
   } catch (error) {
-    if (error.name === "JsonWebTokenError" || error.name === "TokenExpiredError") {
-      return res.status(401).json({ error: "Invalid or expired authentication token" });
+    if (
+      error.name === "JsonWebTokenError" ||
+      error.name === "TokenExpiredError"
+    ) {
+      return res
+        .status(401)
+        .json({ error: "Invalid or expired authentication token" });
     }
 
     return next(error);
   }
 };
 
-const requireRole = (...roles) => (req, res, next) => {
-  if (!req.user || !roles.includes(req.user.role)) {
-    return res.status(403).json({ error: "You do not have permission to access this resource" });
-  }
-  return next();
-};
+const requireRole =
+  (...roles) =>
+  (req, res, next) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return res
+        .status(403)
+        .json({ error: "You do not have permission to access this resource" });
+    }
+    return next();
+  };
 
 module.exports = { authenticateToken, requireRole };

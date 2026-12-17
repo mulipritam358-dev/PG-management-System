@@ -247,8 +247,6 @@ const getAllRooms = async (req, res) => {
       rooms: result,
     });
   } catch (error) {
-    console.error(error);
-
     return res.status(500).json({
       success: false,
       message: "Failed to fetch room availability", 
@@ -274,7 +272,6 @@ const getFilterRooms = async (req, res) => {
 
     // const rooms = await Room.find();
   } catch (error) {
-    console.log(error)
     res.status(500).json(error);
   }
 };

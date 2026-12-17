@@ -1039,3 +1039,615 @@ select.search-input {
 }
 
 /* Auth CSS Ends */
+
+/* Verification Email page CSS sgtarts0 */
+
+/* Main Page */
+
+.ve-page {
+    --ve-primary: #f4510b;
+    --ve-dark: #30231e;
+    --ve-background: #faf0e7;
+
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(250, 240, 231, 0.85),
+            rgba(250, 240, 231, 0.45)
+        ),
+        url("./Componeent/images/explore-banner.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--ve-background);
+
+    font-family: inherit;
+}
+
+.ve-page * {
+    box-sizing: border-box;
+}
+
+/* Main Verification Card */
+
+.ve-card {
+    width: 100%;
+    max-width: 530px;
+
+    background-color: #fffaf7;
+    border-radius: 26px;
+    padding: 35px 40px;
+
+    box-shadow: 0 15px 45px rgba(100, 55, 25, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    animation: ve-fade-in 0.4s ease-out;
+}
+
+/* StayEase Logo */
+
+.ve-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.ve-logo-icon {
+    color: var(--ve-primary);
+    font-size: 45px;
+}
+
+.ve-logo h2 {
+    margin: 0;
+    color: var(--ve-dark);
+    font-size: 29px;
+    font-weight: 750;
+    line-height: 1.1;
+}
+
+.ve-logo span {
+    font-size: 14px;
+    color: #78665b;
+}
+
+/* Email Illustration */
+
+.ve-illustration {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 5px 0 22px;
+}
+
+.ve-illustration-bg {
+    width: 230px;
+    height: 155px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fce8d7;
+    border-radius: 48% 52% 45% 55%;
+}
+
+/* Envelope */
+
+.ve-envelope {
+    width: 125px;
+    height: 83px;
+    background-color: #f59e0b;
+    border-radius: 8px;
+    position: relative;
+    margin-top: 30px;
+}
+
+.ve-envelope::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 70px;
+    top: -43px;
+    left: 0;
+
+    background-color: #e97908;
+    clip-path: polygon(50% 0, 100% 65%, 100% 100%, 0 100%, 0 65%);
+}
+
+/* Letter */
+
+.ve-letter {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    top: -38px;
+    left: 17.5px;
+    background-color: #ffffff;
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 5px;
+}
+
+.ve-letter span {
+    font-size: 43px;
+    font-weight: 700;
+    color: var(--ve-primary);
+}
+
+/* Envelope Front */
+
+.ve-envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        #ffb52e,
+        #ff970f
+    );
+
+    clip-path: polygon(
+        0 0,
+        50% 48%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-radius: 0 0 8px 8px;
+}
+
+/* Green Checkmark */
+
+.ve-check-icon {
+    position: absolute;
+    bottom: 8px;
+    right: 35px;
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #65a344;
+    color: #ffffff;
+    border: 3px solid #fce8d7;
+    border-radius: 50%;
+
+    font-size: 27px;
+}
+
+/* Decorative Lines */
+
+.ve-decoration {
+    position: absolute;
+    top: 10px;
+    right: 35px;
+    width: 40px;
+    height: 40px;
+}
+
+.ve-decoration span {
+    position: absolute;
+    display: block;
+    width: 17px;
+    height: 4px;
+    background-color: var(--ve-primary);
+    border-radius: 5px;
+}
+
+.ve-decoration span:nth-child(1) {
+    top: 0;
+    left: 0;
+    transform: rotate(-70deg);
+}
+
+.ve-decoration span:nth-child(2) {
+    top: 10px;
+    left: 14px;
+    transform: rotate(-40deg);
+}
+
+.ve-decoration span:nth-child(3) {
+    top: 26px;
+    left: 20px;
+}
+
+/* Heading */
+
+.ve-heading {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.ve-heading h1 {
+    color: var(--ve-dark);
+    font-size: 30px;
+    font-weight: 750;
+    margin: 0 0 12px;
+}
+
+.ve-heading p {
+    color: #786b64;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Form */
+
+.ve-form {
+    width: 100%;
+}
+
+.ve-field {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.ve-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ve-dark);
+    margin-bottom: 8px;
+}
+
+/* Email Input */
+
+.ve-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 52px;
+    padding: 0 15px;
+
+    border: 1px solid #dcd3cc;
+    border-radius: 10px;
+    background-color: #ffffff;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ve-input-wrapper:focus-within {
+    border-color: var(--ve-primary);
+    box-shadow: 0 0 0 3px rgba(244, 81, 11, 0.1);
+}
+
+.ve-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--ve-dark);
+    font-size: 15px;
+}
+
+.ve-input-wrapper input::placeholder {
+    color: #928780;
+}
+
+.ve-input-icon {
+    font-size: 21px;
+    color: #78665b;
+    flex-shrink: 0;
+}
+
+/* Validation Styles */
+
+.ve-input-wrapper.ve-invalid {
+    border-color: #dc2626;
+    background-color: #fffafa;
+}
+
+.ve-input-wrapper.ve-invalid .ve-input-icon {
+    color: #dc2626;
+}
+
+.ve-input-wrapper.ve-valid {
+    border-color: #16a34a;
+}
+
+.ve-error-text {
+    display: block;
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.ve-error-icon {
+    color: #dc2626;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.ve-valid-icon {
+    color: #16a34a;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+/* API Error */
+
+.ve-api-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background-color: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    padding: 12px;
+    margin-bottom: 15px;
+
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.ve-api-error svg {
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+/* Verify Button */
+
+.ve-submit-btn {
+    width: 100%;
+    min-height: 52px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    background-color: var(--ve-primary);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+.ve-submit-btn:hover:not(:disabled) {
+    background-color: #d94205;
+}
+
+.ve-submit-btn svg {
+    font-size: 20px;
+}
+
+.ve-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Back to Login */
+
+.ve-back-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 25px;
+    padding: 5px;
+
+    background: transparent;
+    border: none;
+
+    color: #c44008;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ve-back-btn:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.ve-back-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ve-page button:focus-visible {
+    outline: 2px solid var(--ve-dark);
+    outline-offset: 4px;
+}
+
+/* Loading Spinner */
+
+.ve-spinner {
+    width: 20px;
+    height: 20px;
+
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+
+    animation: ve-spin 0.8s linear infinite;
+}
+
+@keyframes ve-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ve-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+    .ve-page {
+        padding: 25px 15px;
+    }
+
+    .ve-card {
+        padding: 28px 22px;
+        border-radius: 20px;
+    }
+
+    .ve-heading h1 {
+        font-size: 25px;
+    }
+
+    .ve-heading p {
+        font-size: 14px;
+    }
+
+    .ve-logo h2 {
+        font-size: 25px;
+    }
+
+    .ve-logo-icon {
+        font-size: 38px;
+    }
+
+    .ve-illustration-bg {
+        transform: scale(0.9);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ve-card {
+        animation: none;
+    }
+
+    .ve-page * {
+        transition: none;
+    }
+}
+
+
+/* Disabled Email Field */
+
+.ve-input-wrapper.ve-disabled {
+    background-color: #f0eee9;
+    border-color: #65a344;
+    cursor: not-allowed;
+}
+
+.ve-input-wrapper.ve-disabled input {
+    color: #78665b;
+    cursor: not-allowed;
+    opacity: 1;
+    -webkit-text-fill-color: #78665b;
+}
+
+/* Email Success Message */
+
+.ve-success-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #276419;
+}
+
+/* Password Toggle Button */
+
+.ve-password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 5px;
+    color: #78665b;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.ve-password-toggle:hover {
+    color: #f4510b;
+}
+
+/* Password Section Animation */
+
+.ve-password-section {
+    width: 100%;
+    animation: ve-password-appear 0.3s ease-out;
+}
+
+@keyframes ve-password-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ve-password-section {
+        animation: none;
+    }
+}
+
+.ve-api-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background-color: #dcfce7;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+
+    padding: 12px;
+    margin-bottom: 15px;
+
+    color: #166534;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.ve-api-success svg {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+/* Verification Emsil CSS ends */

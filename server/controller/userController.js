@@ -6,26 +6,22 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { JWT_SECRET } = require("../config");
-const { signupUser, loginUser } = require("../Services/AuthService");
+const {
+  signupUser,
+  loginUser,
+  forgotPassword,
+} = require("../Services/AuthService");
 
 const ALLOWED_ROLES = ["admin", "owner", "tenant", "user"];
 
 const handleCreateUser = async (req, res) => {
   try {
-    const {
-      username,
-      email,
-      password,
-      mobileNumber,
-    } = req.body;
+    const { username, email, password, mobileNumber } = req.body;
 
-    // 1. Call centralized Authentication Service
     const authResponse = await signupUser(email, password);
 
-    // 2. Get Authentication user ID
     const { applicationId, role, isActive } = authResponse.user;
 
-    // 3. Create PG Management user profile
     const newUser = await User.create({
       applicationId,
       username,
@@ -34,7 +30,6 @@ const handleCreateUser = async (req, res) => {
       mobileNumber,
     });
 
-    // 4. Return response to frontend
     return res.status(201).json({
       message: "User registered successfully",
       user: {
@@ -46,8 +41,6 @@ const handleCreateUser = async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("Signup Error:", error.message);
-
     if (error.response) {
       return res.status(error.response.status).json({
         message: error.response.data.message,
@@ -74,14 +67,17 @@ const handleLogoin = async (req, res) => {
   const users = await User.find({ isActive: true });
 
   try {
-    // 1. Call centralized Authentication Service
     const authResponse = await loginUser(email, password);
 
     const existingUser = await User.findOne({ email: authResponse.user.email });
- 
-    const token = jwt.sign({ sub: authResponse.user.id.toString() }, JWT_SECRET, {
-      expiresIn: "8h",
-    });
+
+    const token = jwt.sign(
+      { sub: authResponse.user.id.toString() },
+      JWT_SECRET,
+      {
+        expiresIn: "8h",
+      },
+    );
     res.cookie("uid", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -99,8 +95,20 @@ const handleLogoin = async (req, res) => {
       },
     });
   } catch (err) {
-    console.error("Login failed:", err);
     return res.status(500).json({ error: "Unable to log in" });
+  }
+};
+
+const handleForgotPassword = async (req, res) => {
+  try {
+    const { password } = req.body;
+
+    const updatePassword = await forgotPassword("PG001", password);
+    if (updatePassword.status == 200) {
+      return res.status(200).json(updatePassword.data);
+    }
+  } catch (error) {
+    return res.status(500).json({ error: "Unable to Update password" });
   }
 };
 
@@ -111,13 +119,45 @@ const handleGetUsers = async (req, res) => {
       .lean();
     return res.status(200).json({ users });
   } catch (err) {
-    console.error("Unable to retrieve users:", err);
     return res.status(500).json({ error: "Unable to retrieve users" });
+  }
+};
+
+const handleCheckEmail = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    if (typeof email !== "string" || !email.trim()) {
+      return res.status(400).json({
+        message: "Email is required",
+      });
+    }
+
+    const existingUser = await User.findOne({
+      email: email.trim().toLowerCase(),
+    });
+
+    if (!existingUser) {
+      return res.status(404).json({
+        exists: false,
+        message: "User does not exist",
+      });
+    }
+    
+    return res
+      .status(200)
+      .json({ exists: true, email: email, message: "Email is registered" });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Unable to verify email",
+    });
   }
 };
 
 module.exports = {
   handleLogoin,
+  handleCheckEmail,
   handleCreateUser,
   handleGetUsers,
+  handleForgotPassword,
 };

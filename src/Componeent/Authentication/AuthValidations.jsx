@@ -1,3 +1,4 @@
+import axios from "axios";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const mobileRegex = /^[6-9]\d{9}$/;
@@ -77,3 +78,9 @@ export const getPasswordStrength = (password) => {
 
   return score;
 };
+
+export const verifyEmailForPassword = async (payload) => {
+  const responce = await axios.post("http://localhost:8081/api/verifyEmail", payload)
+
+  return responce?.data
+}
