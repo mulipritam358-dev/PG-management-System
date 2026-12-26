@@ -9,4 +9,3 @@ router.get("/rooms", getAllRooms);
 router.get("/filteredrooms", getFilterRooms)
 router.delete("/vacantBed/:roomNumber/beds/:bedId", vacantBed)
 module.exports = router;
- 
