@@ -5,7 +5,9 @@ const {
   handleCreateUser,
   handleGetUsers,
   upload,
-  viewProtectedFile,
+  viewProtectedFile,  
+  handleForgotPassword, 
+  handleCheckEmail
 } = require("../controller/userController");
 const { authenticateToken, requireRole } = require("../middleware/authMiddleware");
 
@@ -13,14 +15,13 @@ router.get("/users", authenticateToken, requireRole("admin"), handleGetUsers);
 
 router.post(
   "/users",
-  // upload.fields([
-  //   { name: "profileImage", maxCount: 1 },
-  //   { name: "aadharCard", maxCount: 1 },
-  // ]),
   handleCreateUser
 );
 
 // router.get("/view/:email/:type", viewProtectedFile);
 router.post("/userlogin", handleLogoin);
+
+router.put("/forgotpassword", handleForgotPassword)
+router.post("/verifyEmail", handleCheckEmail)
 
 module.exports = router;

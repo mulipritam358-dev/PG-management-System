@@ -2,6 +2,10 @@
 
 # dependencies
 /node_modules
+.env
+.env.*
+!.env.example
+backup
 /.pnp
 .pnp.js
 

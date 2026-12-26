@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import HomeFilledIcon from "@mui/icons-material/HomeFilled";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,8 +45,8 @@ function Navbar() {
             </li>
 
             <li className="nav-item">
-              <a className="nav-link" href="#">
-                Features
+              <a className="nav-link" href="/explore-rooms">
+                Rooms
               </a>
             </li>
 
@@ -59,7 +59,7 @@ function Navbar() {
             <button
               type="button"
               onClick={() => {
-                navigate("/auth");
+                navigate("/signup");
               }}
               className="btn navbar-signup-btn"
             >

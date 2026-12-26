@@ -1,12 +1,12 @@
 import {createSlice} from "@reduxjs/toolkit"
 
-export const CounterSlice = createSlice({
-    initialState: 0, 
-    name: "Counter", 
+export const roomsSlice = createSlice({
+    initialState: { rooms: [] }, 
+    name: "rooms", 
     reducers: {
-        increament: (state) => state + 1
+        rooms: (state, action) => action.payload
     }
 })
 
-export const {increament} = CounterSlice.actions
-export default CounterSlice.reducer
+export const {rooms} = roomsSlice.actions
+export default roomsSlice.reducer

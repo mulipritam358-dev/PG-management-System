@@ -4,8 +4,10 @@ import RoomSearchCard from "./RoomSearchCard";
 import ExploreRooms from "./ExploreRooms";
 import Facilities from "./Facilities";
 import Footer from "./Footer";
+import { useNavigate } from "react-router-dom";
 
 function Home() {
+  const navigate = useNavigate()
   return (
     <>
       <div className="Home-background">
